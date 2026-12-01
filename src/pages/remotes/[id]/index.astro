@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Lb from '../../../components/Lb.astro';
 import Steps from '../../../components/Steps.astro';
 import Source from '../../../components/Source.astro';
-import { remotes, getLearnButton, openersWithButton, openerHref, slugify, remoteName, type Remote } from '../../../lib/data';
+import { remotes, thinRemoteIds, getLearnButton, openersWithButton, openerHref, slugify, remoteName, type Remote } from '../../../lib/data';
 import { getBrand } from '../../../lib/brands';
 import { amazonUrl } from '../../../lib/site';
 export function getStaticPaths() {
@@ -18,7 +18,7 @@ const opsTotal = lbs.reduce((n, l) => n + openersWithButton(l!.id).length, 0);
 const kind = r.kind === 'keypad' ? 'Keypad' : 'Remote';
 const name = remoteName(r);
 ---
-<Base title={`${name}: Programming and Compatibility`} description={`How to program the ${name}, which garage door openers and Learn button colours it works with${r.battery ? `, and its battery (${r.battery})` : ''}.`}>
+<Base noindex={thinRemoteIds().has(r.id)} title={`${name}: Programming and Compatibility`} description={`How to program the ${name}, which garage door openers and Learn button colours it works with${r.battery ? `, and its battery (${r.battery})` : ''}.`}>
   <section>
     <p class="crumbs"><a href="/remotes/">Remotes and keypads</a> / {r.brand} {r.model}</p>
     <h1>{name}</h1>
