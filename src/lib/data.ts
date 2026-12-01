@@ -206,3 +206,14 @@ export function openerGroup(o: Opener): Opener[] {
 }
 export const openerLead = (o: Opener) => openerGroup(o)[0];
 
+
+/** Remote pages with no steps of their own (they only repeat the brand's general method): kept out of
+ *  Google (noindex + left out of the sitemap) but still on the site for visitors. */
+export const thinRemoteIds = (): Set<string> => new Set(remotes.filter((r) => !r.steps?.length).map((r) => r.id));
+
+/** Opener model pages: the steps and Learn button location are the maker's standard method, so
+ *  these pages are ~95% the same as each other. Kept for visitors (and linked from brand pages),
+ *  but noindex and left out of the sitemap so Google sees the brand x task pages instead. */
+export const NOINDEX_OPENER_PAGES = true;
+export const thinOpenerPaths = (): Set<string> =>
+  new Set(NOINDEX_OPENER_PAGES ? openers.map((o) => openerHref(o)) : []);

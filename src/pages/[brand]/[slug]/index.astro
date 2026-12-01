@@ -6,7 +6,7 @@ import BuyBox from '../../../components/BuyBox.astro';
 import Source from '../../../components/Source.astro';
 import Safety from '../../../components/Safety.astro';
 import { activeBrands, brandButtons, TASKS, type Brand, type Task } from '../../../lib/brands';
-import { openersFor, openerHref, openerSlug, getLearnButton, remotesForOpener, remotesForButton, buyable, slugify, openerGroup, openerLead, type Opener } from '../../../lib/data';
+import { NOINDEX_OPENER_PAGES, openersFor, openerHref, openerSlug, getLearnButton, remotesForOpener, remotesForButton, buyable, slugify, openerGroup, openerLead, type Opener } from '../../../lib/data';
 
 type P =
   | { kind: 'task'; b: Brand; t: Task }
@@ -79,7 +79,7 @@ const jsonLd =
        ...(faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])]
     : undefined;
 ---
-<Base title={title} description={description} jsonLd={jsonLd} noindex={p.kind === 'opener' && !isLead}>
+<Base title={title} description={description} jsonLd={jsonLd} noindex={p.kind === 'opener' && (NOINDEX_OPENER_PAGES || !isLead)}>
   {p.kind === 'opener' && o && (
     <>
       <section>
